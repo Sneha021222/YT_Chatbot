@@ -80,5 +80,19 @@ You will see:
 - **Multilingual Support**: Responds in English, pure Hindi, or natural Romanized Hinglish based on your question.
 - **Robust Subtitle Handling**: Multi-client Android/iOS emulation to bypass YouTube datacenter rate limits.
 - **In-Page Overlay & Toolbar Popup**: Chat directly inside the YouTube webpage or via the Chrome toolbar icon.
-# YT_Chatbot
-# YT_Chatbot
+- **Draggable Floating UI**: Easily drag and reposition the chat widget anywhere on your screen.
+
+---
+
+## 🔑 Environment & API Key Setup (Optional)
+
+1. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Add your Google Gemini API key:
+   ```env
+   GOOGLE_API_KEY=your_gemini_api_key_here
+   ```
+   *(You can get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey).)*
+3. Alternatively, you can paste and save your API key directly inside the extension UI by clicking the **⚙️** icon in the DIVA header!

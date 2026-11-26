@@ -1,0 +1,562 @@
+/* DIVA - YouTube AI Assistant Stylesheet */
+
+/* Floating Launcher Button (Upper Right Corner) */
+#diva-launcher-btn {
+  position: fixed !important;
+  top: 64px !important;
+  right: 16px !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 2147483640 !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e2230;
+  color: #ffffff;
+  padding: 6px 14px 6px 8px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+#diva-launcher-btn:hover {
+  background: #2563eb;
+  border-color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.diva-badge-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: -0.5px;
+}
+
+#diva-launcher-btn:hover .diva-badge-icon {
+  background: #ffffff;
+  color: #2563eb;
+}
+
+/* Main DIVA Container Panel (Floating Card in Upper Right Corner) */
+#diva-panel-root {
+  position: fixed !important;
+  top: 60px !important;
+  right: 16px !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  width: 375px !important;
+  max-width: calc(100vw - 32px) !important;
+  height: 600px !important;
+  max-height: calc(100vh - 76px) !important;
+  z-index: 2147483647 !important;
+  background: #0f121a !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f1f5f9;
+  box-sizing: border-box !important;
+  animation: divaFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes divaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#diva-panel-root * {
+  box-sizing: border-box;
+}
+
+/* Panel Header (Draggable) */
+.diva-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px 16px;
+  background: #131722;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: grab;
+  user-select: none;
+}
+
+.diva-header:active {
+  cursor: grabbing;
+}
+
+.diva-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.diva-logo-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 19px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+}
+
+.diva-header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.diva-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.diva-header-subtitle {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.diva-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.diva-icon-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.diva-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+/* Settings Drawer */
+.diva-settings-drawer {
+  background: #141824;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: divaFadeIn 0.2s ease;
+}
+
+.diva-settings-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.diva-settings-row {
+  display: flex;
+  gap: 8px;
+}
+
+.diva-settings-input {
+  flex: 1;
+  background: #1e2433;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: #ffffff;
+  font-size: 12px;
+  outline: none;
+}
+
+.diva-settings-input:focus {
+  border-color: #3b82f6;
+}
+
+.diva-save-key-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diva-save-key-btn:hover {
+  background: #1d4ed8;
+}
+
+.diva-settings-hint {
+  font-size: 10px;
+  color: #64748b;
+}
+
+/* Current Video Card */
+.diva-video-card {
+  margin: 12px 14px 4px 14px;
+  background: #171b26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diva-video-card-header {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #818cf8;
+  text-transform: uppercase;
+}
+
+.diva-video-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.diva-video-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #0f121a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.diva-video-details {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+}
+
+.diva-video-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.diva-video-status {
+  font-size: 11px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.diva-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.diva-status-dot.indexing {
+  background: #f59e0b;
+  animation: divaPulse 1s infinite alternate;
+}
+
+.diva-status-dot.error {
+  background: #ef4444;
+}
+
+@keyframes divaPulse {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* Quick Action Chips */
+.diva-chips-container {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px 4px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.diva-chips-container::-webkit-scrollbar {
+  display: none;
+}
+
+.diva-chip {
+  background: #1a1f2c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.diva-chip:hover {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Chat Messages Container */
+.diva-chat-area {
+  flex: 1;
+  padding: 12px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.diva-chat-area::-webkit-scrollbar {
+  width: 5px;
+}
+
+.diva-chat-area::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* User Message */
+.diva-message-user {
+  align-self: flex-end;
+  max-width: 84%;
+  background: #3730a3;
+  color: #ffffff;
+  border-radius: 14px 14px 2px 14px;
+  padding: 9px 13px;
+  box-shadow: 0 2px 8px rgba(55, 48, 163, 0.3);
+}
+
+.diva-bubble-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+}
+
+.diva-message-text {
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* Assistant Message */
+.diva-message-assistant {
+  align-self: flex-start;
+  max-width: 88%;
+  background: #171b26;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  border-radius: 14px 14px 14px 2px;
+  padding: 10px 13px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.diva-message-assistant .diva-bubble-label {
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.diva-message-assistant .diva-message-text ul,
+.diva-message-assistant .diva-message-text ol {
+  margin: 6px 0 6px 18px;
+  padding: 0;
+}
+
+.diva-message-assistant .diva-message-text li {
+  margin-bottom: 4px;
+}
+
+.diva-message-assistant .diva-message-text strong {
+  color: #ffffff;
+}
+
+/* Error / Notice Banner */
+.diva-banner-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.diva-banner-error code {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  color: #fecaca;
+}
+
+.diva-retry-btn {
+  align-self: flex-start;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.diva-retry-btn:hover {
+  background: #b91c1c;
+}
+
+/* Typing Indicator */
+.diva-typing-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #171b26;
+  border-radius: 10px;
+  align-self: flex-start;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.diva-typing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #3b82f6;
+  animation: divaTyping 1.2s infinite ease-in-out;
+}
+
+.diva-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.diva-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes divaTyping {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Bottom Input Bar */
+.diva-input-wrapper {
+  padding: 10px 14px 14px 14px;
+  background: #131722;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.diva-input-box {
+  background: #1c2130;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  padding: 5px 6px 5px 14px;
+  gap: 8px;
+  transition: border-color 0.15s;
+}
+
+.diva-input-box:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.diva-input-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.diva-input-field::placeholder {
+  color: #64748b;
+}
+
+.diva-send-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.diva-send-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+.diva-send-btn:disabled {
+  background: #334155;
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none;
+}
